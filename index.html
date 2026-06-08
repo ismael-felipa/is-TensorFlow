@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flow — Design &amp; Creativity</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif' font-weight='700'>F</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+
+    <!-- ═══════════════════════════════════════════
+         HEADER
+    ═══════════════════════════════════════════ -->
+    <header class="site-header" role="banner" data-target="site-header">
+      <div class="header-inner">
+        <a href="#" class="header-logo" aria-label="Flow — home" data-target="logo-link">
+          <span>Flow</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation" data-target="main-nav">
+          <ul class="nav-list" role="list">
+            <li><a href="#" class="nav-link" data-target="nav-link-home">Home</a></li>
+            <li><a href="#categories" class="nav-link" data-target="nav-link-categories">Categories</a></li>
+            <li><a href="#blog" class="nav-link" data-target="nav-link-blog">Blog</a></li>
+            <li><a href="#newsletter" class="nav-link" data-target="nav-link-newsletter">Newsletter</a></li>
+            <li><a href="#contact" class="nav-link" data-target="nav-link-contact">Contact</a></li>
+          </ul>
+          <a href="#newsletter" class="btn" data-target="nav-cta-button">Subscribe</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         HERO SLIDER
+    ═══════════════════════════════════════════ -->
+    <section
+      class="hero-slider"
+      aria-label="Featured slider"
+      aria-roledescription="carousel"
+      data-target="hero-slider"
+    >
+      <div class="slider-track" aria-live="polite" data-target="slider-track">
+
+        <article class="slide" aria-label="Slide 1 of 3" data-target="slide-1">
+          <img class="slide-img" src="https://picsum.photos/seed/hero-flow1/1600/700" alt="Contemporary minimalist design" fetchpriority="high" />
+          <div class="slide-overlay" aria-hidden="true"></div>
+          <div class="slide-content">
+            <p class="slide-tag">Trend 2025</p>
+            <h2 class="slide-title">Discover the design<br>that inspires you</h2>
+            <p class="slide-desc">We explore the aesthetic currents that define contemporary creativity and good taste.</p>
+            <a href="#categories" class="btn" data-target="slide-1-cta">Explore now</a>
+          </div>
+        </article>
+
+        <article class="slide" aria-label="Slide 2 of 3" data-target="slide-2">
+          <img class="slide-img" src="https://picsum.photos/seed/hero-flow2/1600/700" alt="New art and architecture collection" />
+          <div class="slide-overlay" aria-hidden="true"></div>
+          <div class="slide-content">
+            <p class="slide-tag">New collection</p>
+            <h2 class="slide-title">Art and space,<br>in perfect harmony</h2>
+            <p class="slide-desc">A curation of projects where architecture and art speak the same visual language.</p>
+            <a href="#categories" class="btn" data-target="slide-2-cta">View collection</a>
+          </div>
+        </article>
+
+        <article class="slide" aria-label="Slide 3 of 3" data-target="slide-3">
+          <img class="slide-img" src="https://picsum.photos/seed/hero-flow3/1600/700" alt="Photography and nature as a source of inspiration" />
+          <div class="slide-overlay" aria-hidden="true"></div>
+          <div class="slide-content">
+            <p class="slide-tag">Inspiration</p>
+            <h2 class="slide-title">Nature<br>as a reference</h2>
+            <p class="slide-desc">When the organic becomes the best source of shapes, textures and color palettes.</p>
+            <a href="#blog" class="btn" data-target="slide-3-cta">Read more</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CATEGORIES
+    ═══════════════════════════════════════════ -->
+    <section id="categories" class="categories-section" aria-labelledby="categories-heading" data-target="categories-section">
+      <div class="container">
+        <h2 class="section-title" id="categories-heading" data-target="categories-title">Explore by category</h2>
+        <div class="categories-grid" data-target="categories-grid">
+
+          <article class="category-card" tabindex="0" aria-label="Category: Design" data-target="category-card-design">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-diseno/400/530" alt="Design" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-design">Design</span>
+          </article>
+
+          <article class="category-card" tabindex="0" aria-label="Category: Technology" data-target="category-card-technology">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-tech/400/530" alt="Technology" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-technology">Technology</span>
+          </article>
+
+          <article class="category-card" tabindex="0" aria-label="Category: Fashion" data-target="category-card-fashion">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-moda/400/530" alt="Fashion" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-fashion">Fashion</span>
+          </article>
+
+          <article class="category-card" tabindex="0" aria-label="Category: Art" data-target="category-card-art">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-arte/400/530" alt="Art" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-art">Art</span>
+          </article>
+
+          <article class="category-card" tabindex="0" aria-label="Category: Photography" data-target="category-card-photo">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-foto/400/530" alt="Photography" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-photography">Photography</span>
+          </article>
+
+          <article class="category-card" tabindex="0" aria-label="Category: Architecture" data-target="category-card-architecture">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-arq/400/530" alt="Architecture" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-architecture">Architecture</span>
+          </article>
+
+          <article class="category-card" tabindex="0" aria-label="Category: Gastronomy" data-target="category-card-gastronomy">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-gastro/400/530" alt="Gastronomy" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-gastronomy">Gastronomy</span>
+          </article>
+
+          <article class="category-card" tabindex="0" aria-label="Category: Travel" data-target="category-card-travel">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-viajes/400/530" alt="Travel" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-travel">Travel</span>
+          </article>
+
+          <article class="category-card" tabindex="0" aria-label="Category: Music" data-target="category-card-music">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-musica/400/530" alt="Music" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-music">Music</span>
+          </article>
+
+          <article class="category-card" tabindex="0" aria-label="Category: Nature" data-target="category-card-nature">
+            <img class="category-card-img" src="https://picsum.photos/seed/cat-natura/400/530" alt="Nature" loading="lazy" />
+            <div class="category-card-overlay" aria-hidden="true"></div>
+            <span class="category-card-label" data-target="category-label-nature">Nature</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PROMO BANNER
+    ═══════════════════════════════════════════ -->
+    <section class="promo-banner" aria-labelledby="banner-heading" data-target="promo-banner">
+      <div class="banner-image" data-target="banner-image">
+        <img class="banner-img" src="https://picsum.photos/seed/banner-flow/900/600" alt="Modern creative workspace" loading="lazy" />
+      </div>
+      <div class="banner-content" data-target="banner-content">
+        <p class="banner-tag">Creative space</p>
+        <h2 class="banner-title" id="banner-heading">Where the idea<br>becomes form</h2>
+        <p class="banner-desc">Over 200 documented projects, workshops, resources and a community of creators who share your passion for things well made. Join us and take your work to the next level.</p>
+        <a href="#" class="btn-outline-white" data-target="banner-cta-button">Meet the studio</a>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CATEGORY CAROUSEL
+    ═══════════════════════════════════════════ -->
+    <section class="cat-carousel-section" aria-labelledby="cat-carousel-heading" data-target="cat-carousel-section">
+      <div class="container">
+        <h2 class="section-title" id="cat-carousel-heading" data-target="cat-carousel-title">Featured categories</h2>
+        <div class="cat-carousel-track" data-target="cat-carousel-track">
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Design" data-target="cc-card-design">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-diseno/600/800" alt="Design" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Design</span>
+            </article>
+          </div>
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Art" data-target="cc-card-art">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-arte/600/800" alt="Art" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Art</span>
+            </article>
+          </div>
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Technology" data-target="cc-card-tech">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-tech/600/800" alt="Technology" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Technology</span>
+            </article>
+          </div>
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Fashion" data-target="cc-card-fashion">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-moda/600/800" alt="Fashion" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Fashion</span>
+            </article>
+          </div>
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Photography" data-target="cc-card-photo">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-foto/600/800" alt="Photography" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Photography</span>
+            </article>
+          </div>
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Architecture" data-target="cc-card-architecture">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-arq/600/800" alt="Architecture" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Architecture</span>
+            </article>
+          </div>
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Gastronomy" data-target="cc-card-gastronomy">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-gastro/600/800" alt="Gastronomy" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Gastronomy</span>
+            </article>
+          </div>
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Travel" data-target="cc-card-travel">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-viajes/600/800" alt="Travel" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Travel</span>
+            </article>
+          </div>
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Music" data-target="cc-card-music">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-musica/600/800" alt="Music" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Music</span>
+            </article>
+          </div>
+
+          <div class="cc-slide">
+            <article class="cat-carousel-card" tabindex="0" aria-label="Category: Nature" data-target="cc-card-nature">
+              <img class="cat-carousel-card-img" src="https://picsum.photos/seed/cc-natura/600/800" alt="Nature" loading="lazy" draggable="false" />
+              <div class="cat-carousel-card-overlay" aria-hidden="true"></div>
+              <span class="cat-carousel-card-label">Nature</span>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         BLOG
+    ═══════════════════════════════════════════ -->
+    <section id="blog" class="blog-section" aria-labelledby="blog-heading" data-target="blog-section">
+      <div class="container">
+        <h2 class="section-title" id="blog-heading" data-target="blog-title">Blog</h2>
+        <div class="blog-grid" data-target="blog-grid">
+
+          <article class="blog-card" data-target="blog-card-1">
+            <div class="blog-card-image">
+              <img class="blog-card-img" src="https://picsum.photos/seed/blog-post1/600/400" alt="The future of minimalist design" loading="lazy" />
+            </div>
+            <p class="blog-card-meta" data-target="blog-1-meta">Design · 5 min</p>
+            <h3 class="blog-card-title" data-target="blog-1-title">The future of minimalist design</h3>
+            <p class="blog-card-desc" data-target="blog-1-desc">Minimalism has been reinventing itself for decades. Today it coexists with technology and sustainability to create visual experiences that say more with less. We explore where this aesthetic philosophy is heading.</p>
+          </article>
+
+          <article class="blog-card" data-target="blog-card-2">
+            <div class="blog-card-image">
+              <img class="blog-card-img" src="https://picsum.photos/seed/blog-post2/600/400" alt="Typography trends in 2025" loading="lazy" />
+            </div>
+            <p class="blog-card-meta" data-target="blog-2-meta">Typography · 4 min</p>
+            <h3 class="blog-card-title" data-target="blog-2-title">Typography trends in 2025</h3>
+            <p class="blog-card-desc" data-target="blog-2-desc">Variable typography has changed the rules. Expressive families and extreme weights dominate screens, while the elegant serif conquers digital luxury. A review of the typefaces setting the pace this year.</p>
+          </article>
+
+          <article class="blog-card" data-target="blog-card-3">
+            <div class="blog-card-image">
+              <img class="blog-card-img" src="https://picsum.photos/seed/blog-post3/600/400" alt="Spaces that inspire creativity" loading="lazy" />
+            </div>
+            <p class="blog-card-meta" data-target="blog-3-meta">Interior design · 6 min</p>
+            <h3 class="blog-card-title" data-target="blog-3-title">Spaces that inspire creativity</h3>
+            <p class="blog-card-desc" data-target="blog-3-desc">The environment where we work directly influences the quality of our ideas. We analyze design studios, ateliers and workspaces that have managed to turn the place into one more tool of the creative process.</p>
+          </article>
+
+          <article class="blog-card" data-target="blog-card-4">
+            <div class="blog-card-image">
+              <img class="blog-card-img" src="https://picsum.photos/seed/blog-post4/600/400" alt="Color and emotion in contemporary design" loading="lazy" />
+            </div>
+            <p class="blog-card-meta" data-target="blog-4-meta">Color · 5 min</p>
+            <h3 class="blog-card-title" data-target="blog-4-title">Color and emotion in contemporary design</h3>
+            <p class="blog-card-desc" data-target="blog-4-desc">Color psychology goes far beyond personal preferences. Brands know it well: every tone communicates, evokes and persuades. We discover how today's designers use the palette to speak directly to emotions.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         NEWSLETTER
+    ═══════════════════════════════════════════ -->
+    <section id="newsletter" class="newsletter-section" aria-labelledby="newsletter-heading" data-target="newsletter-section">
+      <div class="newsletter-inner">
+        <h2 class="newsletter-title" id="newsletter-heading" data-target="newsletter-title">Stay up to date</h2>
+        <p class="newsletter-subtitle" data-target="newsletter-subtitle">Every week, the most relevant in design, creativity and visual culture.</p>
+        <form class="newsletter-form" aria-label="Newsletter subscription form" data-target="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Your email address</label>
+          <input
+            type="email"
+            id="newsletter-email"
+            class="newsletter-input"
+            placeholder="Your email address"
+            autocomplete="email"
+            required
+            data-target="newsletter-email-input"
+          />
+          <button type="submit" class="newsletter-btn" data-target="newsletter-submit-button">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="site-footer" role="contentinfo" data-target="site-footer">
+      <div class="footer-inner">
+
+        <div class="footer-brand-col" data-target="footer-brand-col">
+          <a href="#" class="footer-logo" aria-label="Flow — home" data-target="footer-logo">Flow</a>
+          <p class="footer-brand-desc">Curation of design, art and visual culture for creative minds. Made with intention, since 2019.</p>
+        </div>
+
+        <div data-target="footer-about-col">
+          <h4 class="footer-col-title" data-target="footer-about-title">About us</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="#" class="footer-link" data-target="footer-link-history">History</a></li>
+            <li><a href="#" class="footer-link" data-target="footer-link-team">Team</a></li>
+            <li><a href="#" class="footer-link" data-target="footer-link-mission">Mission</a></li>
+            <li><a href="#" class="footer-link" data-target="footer-link-press">Press</a></li>
+          </ul>
+        </div>
+
+        <div data-target="footer-legal-col">
+          <h4 class="footer-col-title" data-target="footer-legal-title">Legal</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="#" class="footer-link" data-target="footer-link-privacy">Privacy</a></li>
+            <li><a href="#" class="footer-link" data-target="footer-link-terms">Terms of use</a></li>
+            <li><a href="#" class="footer-link" data-target="footer-link-cookies">Cookie policy</a></li>
+            <li><a href="#" class="footer-link" data-target="footer-link-gdpr">GDPR</a></li>
+          </ul>
+        </div>
+
+        <div id="contact" data-target="footer-contact-col">
+          <h4 class="footer-col-title" data-target="footer-contact-title">Contact</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="#" class="footer-link" data-target="footer-link-hello">Hello</a></li>
+            <li><a href="#" class="footer-link" data-target="footer-link-collaborate">Collaborate with us</a></li>
+            <li><a href="#" class="footer-link" data-target="footer-link-support">Support</a></li>
+            <li><a href="#" class="footer-link" data-target="footer-link-social">Social media</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-copyright" data-target="footer-copyright">
+        <p class="footer-copyright-inner" data-target="copyright-text">&copy; 2025 ismael.is — All rights reserved</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

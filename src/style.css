@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand:  #111111;
+  --color-ink:    #272727;
+  --color-canvas: #fcfcfa;
+  --color-muted:  #888888;
+  --color-accent: #ff3b1f;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* ─── Base ─────────────────────────────────────── */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  *, *::before, *::after {
+    @apply box-border;
+  }
+  /* Raw grain film over the whole page (brutalist texture) */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ─── Layout ────────────────────────────────────── */
+@layer components {
+  .container {
+    @apply w-full mx-auto px-6;
+  }
+
+  /* Eyebrow / meta — mono uppercase with a small accent block marker */
+  .slide-tag, .banner-tag, .blog-card-meta {
+    @apply font-mono text-xs font-medium tracking-widest uppercase;
+  }
+  .slide-tag::before, .banner-tag::before, .blog-card-meta::before {
+    content: '';
+    @apply inline-block w-2 h-2 bg-accent mr-2 align-middle;
+  }
+
+  /* ── Button ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           border-2 border-brand bg-brand text-white
+           px-7 py-3 text-sm font-semibold tracking-wide
+           cursor-pointer select-none;
+    transition: transform .12s ease, box-shadow .12s ease,
+                background-color .15s ease, color .15s ease;
+  }
+  .btn:hover {
+    @apply bg-canvas text-brand;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--color-accent);
+  }
+  .btn:active {
+    transform: translate(0, 0);
+    box-shadow: 0 0 0 var(--color-accent);
+  }
+
+  /* ── Section title ── */
+  .section-title {
+    @apply flex items-center gap-3 text-3xl font-semibold tracking-tight mb-10;
+  }
+  .section-title::before {
+    content: '';
+    @apply inline-block w-3 h-3 bg-accent shrink-0;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    @apply sticky px-8 top-0 z-50 bg-canvas border-b-2 border-brand;
+  }
+  .header-inner {
+    @apply flex items-center justify-between h-16;
+  }
+  .header-logo {
+    @apply text-xl font-bold tracking-tight text-ink no-underline;
+  }
+  .header-logo span {
+    @apply text-brand;
+  }
+  .site-nav {
+    @apply flex items-center gap-8;
+  }
+  .nav-list {
+    @apply flex items-center gap-6 list-none m-0 p-0;
+  }
+  .nav-link {
+    @apply relative text-sm font-medium text-ink/70 no-underline transition-colors duration-150;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute left-0 -bottom-1 h-0.5 w-0 bg-accent;
+    transition: width .18s ease;
+  }
+  .nav-link:hover {
+    @apply text-ink;
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* ── Slider (Slick) ── */
+  .hero-slider {
+    @apply relative w-full overflow-hidden bg-ink;
+    height: 520px;
+  }
+  .slider-track,
+  .hero-slider .slick-list,
+  .hero-slider .slick-track {
+    @apply h-full;
+  }
+  .slide {
+    @apply relative h-full;
+  }
+  .slide-img {
+    @apply absolute inset-0 w-full h-full object-cover;
+  }
+  .slide-overlay {
+    @apply absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-transparent;
+  }
+  .slide-content {
+    @apply absolute inset-0 flex flex-col justify-center px-16 max-w-2xl;
+    z-index: 1;
+  }
+  .slide-tag {
+    @apply text-white/70 mb-4;
+  }
+  .slide-title {
+    @apply text-4xl font-bold text-white leading-[1.05] tracking-tight mb-4;
+  }
+  .slide-desc {
+    @apply text-base text-white/75 mb-8 leading-relaxed;
+  }
+
+  /* Slick arrows — square, hard border, accent on hover */
+  .hero-slider .slick-prev,
+  .hero-slider .slick-next {
+    @apply absolute top-1/2 -translate-y-1/2 z-20
+           flex items-center justify-center w-10 h-10
+           bg-brand/70 text-white border-2 border-white/70
+           cursor-pointer;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+  }
+  .hero-slider .slick-prev:hover,
+  .hero-slider .slick-next:hover {
+    @apply bg-accent border-accent text-brand;
+  }
+  .hero-slider .slick-prev { @apply left-6; }
+  .hero-slider .slick-next { @apply right-6; }
+
+  /* Slick dots — square, active bar in accent */
+  .hero-slider .slick-dots {
+    @apply absolute bottom-6 left-1/2 -translate-x-1/2 z-20
+           flex items-center gap-2 list-none m-0 p-0;
+  }
+  .hero-slider .slick-dots li {
+    @apply m-0 p-0 leading-none;
+  }
+  .hero-slider .slick-dots li button {
+    @apply block w-2.5 h-2.5 bg-white/40 border-0 cursor-pointer p-0
+           text-transparent overflow-hidden transition-all duration-200;
+  }
+  .hero-slider .slick-dots li.slick-active button {
+    @apply bg-accent w-7;
+  }
+
+  /* ── Categories ── */
+  .categories-section {
+    @apply py-24;
+  }
+  .categories-grid {
+    @apply grid grid-cols-5 gap-5;
+  }
+  .category-card {
+    @apply relative overflow-hidden cursor-pointer border-2 border-brand;
+    aspect-ratio: 3/4;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .category-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--color-accent);
+  }
+  .category-card-img {
+    @apply absolute inset-0 w-full h-full object-cover
+           transition-transform duration-500 ease-out;
+  }
+  .category-card:hover .category-card-img {
+    @apply scale-105;
+  }
+  .category-card-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent;
+  }
+  .category-card-label {
+    @apply absolute bottom-0 left-0 right-0 px-4 py-4
+           text-white text-sm font-semibold;
+  }
+
+  /* ── Banner ── */
+  .promo-banner {
+    @apply grid grid-cols-2 min-h-80;
+  }
+  .banner-image {
+    @apply relative overflow-hidden;
+  }
+  .banner-img {
+    @apply absolute inset-0 w-full h-full object-cover;
+  }
+  .banner-content {
+    @apply flex flex-col justify-center px-16 py-16 bg-brand;
+  }
+  .banner-tag {
+    @apply text-white/60 mb-4;
+  }
+  .banner-title {
+    @apply text-3xl font-bold text-white leading-[1.05] tracking-tight mb-4;
+  }
+  .banner-desc {
+    @apply text-white/70 leading-relaxed mb-8;
+  }
+  .btn-outline-white {
+    @apply inline-flex items-center justify-center
+           border-2 border-white text-white
+           px-7 py-3 text-sm font-semibold tracking-wide
+           cursor-pointer self-start;
+    transition: transform .12s ease, box-shadow .12s ease,
+                background-color .15s ease, color .15s ease;
+  }
+  .btn-outline-white:hover {
+    @apply bg-white text-brand;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--color-accent);
+  }
+
+  /* ── Category carousel (Slick) ── */
+  .cat-carousel-section {
+    @apply py-24 border-t-2 border-brand;
+  }
+  /* slick root: relative so arrows anchor to it */
+  .cat-carousel-track {
+    @apply relative;
+  }
+  /* gutter between cards via per-slide padding; py gives room for hover shadow */
+  .cc-slide {
+    @apply px-2;
+  }
+  .cat-carousel-track .slick-list {
+    @apply -mx-2 py-3;
+  }
+  .cat-carousel-card {
+    @apply relative overflow-hidden cursor-pointer border-2 border-brand;
+    aspect-ratio: 3/4;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cat-carousel-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--color-accent);
+  }
+  .cat-carousel-card-img {
+    @apply absolute inset-0 w-full h-full object-cover
+           transition-transform duration-500 ease-out;
+  }
+  .cat-carousel-card:hover .cat-carousel-card-img {
+    @apply scale-105;
+  }
+  .cat-carousel-card-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent;
+  }
+  .cat-carousel-card-label {
+    @apply absolute bottom-0 left-0 right-0 px-4 py-4
+           text-white font-semibold text-sm;
+  }
+
+  /* Slick arrows — square, hard border, accent on hover */
+  .cat-carousel-track .slick-prev,
+  .cat-carousel-track .slick-next {
+    @apply absolute top-1/2 -translate-y-1/2 z-20
+           flex items-center justify-center w-10 h-10
+           bg-brand text-white border-2 border-brand
+           cursor-pointer;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+  }
+  .cat-carousel-track .slick-prev:hover,
+  .cat-carousel-track .slick-next:hover {
+    @apply bg-accent border-accent text-brand;
+  }
+  .cat-carousel-track .slick-prev { @apply -left-3; }
+  .cat-carousel-track .slick-next { @apply -right-3; }
+
+  /* ── Blog ── */
+  .blog-section {
+    @apply py-24 border-t-2 border-brand;
+  }
+  .blog-grid {
+    @apply grid grid-cols-4 gap-6;
+  }
+  .blog-card {
+    @apply flex flex-col;
+  }
+  .blog-card-image {
+    @apply relative overflow-hidden mb-5 border-2 border-brand;
+    aspect-ratio: 16/10;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .blog-card:hover .blog-card-image {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--color-accent);
+  }
+  .blog-card-img {
+    @apply absolute inset-0 w-full h-full object-cover
+           transition-transform duration-500 ease-out;
+  }
+  .blog-card:hover .blog-card-img {
+    @apply scale-105;
+  }
+  .blog-card-meta {
+    @apply text-muted mb-2;
+  }
+  .blog-card-title {
+    @apply text-base font-semibold leading-snug mb-2;
+  }
+  .blog-card-desc {
+    @apply text-sm text-ink/60 leading-relaxed;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── Newsletter ── */
+  .newsletter-section {
+    @apply py-20 bg-brand;
+  }
+  .newsletter-inner {
+    @apply flex flex-col items-center text-center;
+  }
+  .newsletter-title {
+    @apply text-3xl font-bold text-white tracking-tight mb-3;
+  }
+  .newsletter-subtitle {
+    @apply text-white/60 mb-8;
+  }
+  .newsletter-form {
+    @apply flex gap-0 w-full max-w-md;
+  }
+  .newsletter-input {
+    @apply flex-1 px-4 py-3 bg-white/10 border-2 border-white/20 text-white
+           placeholder:text-white/40 outline-none text-sm
+           transition-colors duration-150;
+  }
+  .newsletter-input:focus {
+    @apply border-accent;
+  }
+  .newsletter-btn {
+    @apply px-6 py-3 bg-white text-brand text-sm font-semibold
+           border-2 border-white cursor-pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .newsletter-btn:hover {
+    @apply bg-accent border-accent text-white;
+  }
+
+  /* ── Footer ── */
+  .site-footer {
+    @apply bg-ink text-white/80 px-8;
+  }
+  .footer-inner {
+    @apply container grid grid-cols-4 gap-12 py-16;
+  }
+  .footer-brand-col {
+    @apply flex flex-col gap-4;
+  }
+  .footer-logo {
+    @apply text-xl font-bold text-white tracking-tight;
+  }
+  .footer-brand-desc {
+    @apply text-sm text-white/50 leading-relaxed;
+  }
+  .footer-col-title {
+    @apply font-mono text-xs font-medium text-white uppercase tracking-widest mb-4;
+  }
+  .footer-links {
+    @apply flex flex-col gap-2 list-none m-0 p-0;
+  }
+  .footer-link {
+    @apply text-sm text-white/50 no-underline transition-colors duration-150;
+  }
+  .footer-link:hover {
+    @apply text-accent;
+  }
+  .footer-copyright {
+    @apply border-t border-white/10 py-6;
+  }
+  .footer-copyright-inner {
+    @apply container text-center font-mono text-xs text-white/30;
+  }
+
+  /* ── Toast (demo feedback) ── */
+  .toast-stack {
+    @apply fixed bottom-6 right-6 z-[100]
+           flex flex-col items-end gap-2 pointer-events-none;
+  }
+  .toast {
+    @apply bg-brand text-white font-mono text-xs px-5 py-3 max-w-xs
+           border-l-4 border-accent
+           translate-y-2 opacity-0 transition-all duration-300 ease-out;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.28);
+  }
+  .toast.is-visible {
+    @apply translate-y-0 opacity-100;
+  }
+}
